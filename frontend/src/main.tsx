@@ -17,7 +17,7 @@ function ScrollTop() {
   return null;
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <ScrollTop />
@@ -32,5 +32,12 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+const root = document.getElementById('root')!;
+if (window.location.pathname === '/' && root.hasChildNodes()) {
+  ReactDOM.hydrateRoot(root, app);
+} else {
+  ReactDOM.createRoot(root).render(app);
+}

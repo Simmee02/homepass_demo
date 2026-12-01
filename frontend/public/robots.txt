@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://homepassdemo.vercel.app/sitemap.xml
